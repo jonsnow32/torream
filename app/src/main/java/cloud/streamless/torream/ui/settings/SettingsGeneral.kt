@@ -331,6 +331,7 @@ class SettingsGeneral : PreferenceFragmentCompat() {
       return@setOnPreferenceClickListener true
     }
 
+    getPref(R.string.ad_key)?.isVisible = BuildConfig.ADS_ENABLED
     getPref(R.string.ad_key)?.setOnPreferenceClickListener {
       findNavController().navigate(R.id.adTestFragment)
       return@setOnPreferenceClickListener true

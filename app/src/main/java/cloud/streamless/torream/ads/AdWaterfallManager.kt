@@ -49,15 +49,8 @@ class AdWaterfallManager @Inject constructor() {
   suspend fun initialize(context: Context) = withContext(Dispatchers.IO) {
     if (isInitialized) return@withContext
 
-    providers.addAll(
-      listOf(
-        AdMobProvider(),           // Priority 1 -
-//        FacebookAdProvider(),     // Priority 2 - Facebook Audience Network
-        UnityAdProvider(),        // Priority 3 - Unity Ads
-        VungleProvider(),          // Priority 2 - Vungle
-        HouseAdProvider(),         // Priority 99 - House ads (fallback)
-      )
-    )
+    providers.addAll(networkAdProviders())
+    providers.add(HouseAdProvider()) // Priority 99 - House ads (fallback)
 
     val initJobs = providers.map { provider ->
       async {
