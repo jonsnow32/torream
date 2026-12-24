@@ -18,8 +18,8 @@ val abiCodes = mapOf(
   "x86_64" to 4
 )
 
-// Build with -PnoAds to leave out every ad SDK (see README).
-val adsEnabled = !project.hasProperty("noAds")
+// Ad SDKs are left out unless the build is run with -Pads (see README).
+val adsEnabled = project.hasProperty("ads")
 
 android {
   namespace = "cloud.streamless.torream"

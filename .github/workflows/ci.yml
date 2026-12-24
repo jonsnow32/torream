@@ -50,5 +50,5 @@ jobs:
           path: app/build/outputs/apk/arm64/debug/*.apk
           retention-days: 7
 
-      - name: Check the build without ad SDKs
-        run: ./gradlew assembleArm64Debug -PnoAds
+      - name: Check the build with ad SDKs
+        run: ./gradlew assembleArm64Debug -Pads
