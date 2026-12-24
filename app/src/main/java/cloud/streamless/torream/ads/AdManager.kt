@@ -5,6 +5,7 @@ import android.content.Context
 import android.view.ViewGroup
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import cloud.streamless.torream.BuildConfig
 import cloud.streamless.torream.ads.AdLoadStrategy
 import cloud.streamless.torream.ads.providers.AdProvider
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -37,6 +38,7 @@ class AdManager @Inject constructor(
 
     @OptIn(DelicateCoroutinesApi::class)
     fun initialize(context: Context) {
+        if (!BuildConfig.ADS_ENABLED) return
         GlobalScope.launch {
             try {
                 waterfallManager.initialize(context)
@@ -139,6 +141,11 @@ class AdManager @Inject constructor(
      * Show interstitial ad with smart preloading
      */
     fun showInterstitialAd(activity: Activity, onAdClosed: (() -> Unit)? = null) {
+        if (!BuildConfig.ADS_ENABLED) {
+            onAdClosed?.invoke()
+            return
+        }
+
         actionCount++
 
         // Check frequency and time limits
@@ -216,6 +223,11 @@ class AdManager @Inject constructor(
         onUserEarnedReward: (rewardAmount: Int) -> Unit,
         onAdClosed: (() -> Unit)? = null
     ) {
+        if (!BuildConfig.ADS_ENABLED) {
+            onAdClosed?.invoke()
+            return
+        }
+
         GlobalScope.launch {
             // Check if ad is ready
             if (!waterfallManager.isAdReady(AdProvider.AdType.REWARDED)) {

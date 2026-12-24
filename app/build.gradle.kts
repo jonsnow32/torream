@@ -18,6 +18,9 @@ val abiCodes = mapOf(
   "x86_64" to 4
 )
 
+// Build with -PnoAds to leave out every ad SDK (see README).
+val adsEnabled = !project.hasProperty("noAds")
+
 android {
   namespace = "cloud.streamless.torream"
   compileSdk = 36
@@ -49,6 +52,7 @@ android {
     // Reads local.properties
     val localProperties = gradleLocalProperties(rootDir, providers)
 
+    buildConfigField("boolean", "ADS_ENABLED", adsEnabled.toString())
     buildConfigField(
       "long",
       "BUILD_DATE",
@@ -93,6 +97,13 @@ android {
     getByName("main") {
       jniLibs.srcDir("src/main/jni") // This is not necessary unless you have precompiled libraries in your project.
       jniLibs.srcDirs("src/main/libs")
+      java.srcDir(if (adsEnabled) "src/ads/java" else "src/noads/java")
+      if (adsEnabled) res.srcDir("src/ads/res")
+    }
+    if (adsEnabled) {
+      listOf("debug", "release").forEach {
+        getByName(it).manifest.srcFile("src/ads/AndroidManifest.xml")
+      }
     }
   }
 
@@ -288,12 +299,13 @@ dependencies {
   androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
 
   //Ads
-  implementation("com.google.android.gms:play-services-ads:24.9.0")
-  implementation("com.ironsource.sdk:mediationsdk:9.2.0")
-  implementation("com.applovin:applovin-sdk:13.5.1")
-  implementation("com.unity3d.ads:unity-ads:4.16.5")
-  implementation("com.vungle:vungle-ads:7.6.3")
-
+  if (adsEnabled) {
+    implementation("com.google.android.gms:play-services-ads:24.9.0")
+    implementation("com.ironsource.sdk:mediationsdk:9.2.0")
+    implementation("com.applovin:applovin-sdk:13.5.1")
+    implementation("com.unity3d.ads:unity-ads:4.16.5")
+    implementation("com.vungle:vungle-ads:7.6.3")
+  }
 
   //logging
   implementation("com.jakewharton.timber:timber:5.0.1")

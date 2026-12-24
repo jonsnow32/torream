@@ -75,15 +75,17 @@ class CSApplication : Application(), ImageLoaderFactory, Configuration.Provider 
           Timber.e(e, "Failed to recover downloads")
         }
 
-        adManager.initialize(this@CSApplication)
+        if (BuildConfig.ADS_ENABLED) {
+          adManager.initialize(this@CSApplication)
 
-        // Initialize preload manager after AdManager is ready
-        adPreloadManager.initialize(this@CSApplication)
+          // Initialize preload manager after AdManager is ready
+          adPreloadManager.initialize(this@CSApplication)
 
-        // Start intelligent preload
-        adPreloadManager.startIntelligentPreload(isAppInForeground = true)
+          // Start intelligent preload
+          adPreloadManager.startIntelligentPreload(isAppInForeground = true)
 
-        Timber.i("Ad system with enhanced preload initialized successfully")
+          Timber.i("Ad system with enhanced preload initialized successfully")
+        }
       } catch (e: Exception) {
         Timber.e(e, "Failed to initialize ad system")
       }

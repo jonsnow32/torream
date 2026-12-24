@@ -40,6 +40,18 @@ cd torream
 ./build-all-releases.sh                 # release APKs (needs signing config)
 ```
 
+### Building without ads
+
+Add `-PnoAds` to any Gradle command to leave out the AdMob, ironSource, AppLovin, Unity and
+Vungle SDKs and turn off all ad placements:
+
+```bash
+./gradlew assembleArm64Debug -PnoAds
+```
+
+This build still uses Firebase, Google Cast and Google Play libraries, which are proprietary.
+Code that calls the ad SDKs lives in `app/src/ads`; its ad-free counterpart is in `app/src/noads`.
+
 ### Native libraries and 16 KB pages
 
 mpv, FFmpeg and their dependencies are built by the scripts in [`buildscripts/`](buildscripts/).

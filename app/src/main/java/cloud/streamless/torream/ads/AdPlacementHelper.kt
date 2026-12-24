@@ -3,7 +3,6 @@ package cloud.streamless.torream.ads
 import android.app.Activity
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.google.android.gms.ads.AdView
 import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton

@@ -541,13 +541,13 @@
   <string name="app_color_theme_settings">Color theme</string>
   <string name="color_theme_default">Default</string>
   <string name="color_theme_amoled_black">AMOLED Black</string>
-  <string name="color_theme_catppuccin">Catppuccin</string>
-  <string name="color_theme_nord">Nord</string>
-  <string name="color_theme_dracula">Dracula</string>
-  <string name="color_theme_tokyo_night">Tokyo Night</string>
-  <string name="color_theme_gruvbox">Gruvbox</string>
-  <string name="color_theme_solarized">Solarized</string>
-  <string name="color_theme_material_you">Material You</string>
+  <string name="color_theme_catppuccin" translatable="false">Catppuccin</string>
+  <string name="color_theme_nord" translatable="false">Nord</string>
+  <string name="color_theme_dracula" translatable="false">Dracula</string>
+  <string name="color_theme_tokyo_night" translatable="false">Tokyo Night</string>
+  <string name="color_theme_gruvbox" translatable="false">Gruvbox</string>
+  <string name="color_theme_solarized" translatable="false">Solarized</string>
+  <string name="color_theme_material_you" translatable="false">Material You</string>
   <string name="bottom_title_settings">Poster title location</string>
   <string name="bottom_title_settings_des">Put the title under the poster</string>
   <!-- account stuff -->
