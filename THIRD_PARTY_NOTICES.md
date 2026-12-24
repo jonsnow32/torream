@@ -19,8 +19,8 @@ own licence and copyright. This list covers the main components and may not be e
 
 Other libraries are declared in [`app/build.gradle.kts`](app/build.gradle.kts). The
 advertising, Firebase and Google Play SDKs listed there are proprietary, are not covered by
-this project's licence, and are downloaded at build time rather than stored here. Building with
-`-PnoAds` leaves out the advertising SDKs, but not Firebase, Google Cast or Google Play libraries.
+this project's licence, and are downloaded at build time rather than stored here. The
+advertising SDKs are included only in builds made with `-Pads`.
 
 Native build recipes and pinned versions are in [`buildscripts/`](buildscripts/).
 If an attribution is missing or wrong, please open an issue.
